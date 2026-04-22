@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SuperApp Elite PRO</title>
+    
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2997/2997300.png">
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlN1cGVyIEFwcCBQUk8iLAogICJzaG9ydF9uYW1lIjogIlN1cGVyQXBwIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNmOGZhZmMiLAogICJ0aGVtZV9jb2xvciI6ICIjNGY0NmU1IiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiaHR0cHM6Ly9jZG4taWNvbnMtcG5nLmZsYXRpY29uLmNvbS81MTIvMjk5Ny8yOTk3MzAwLnBuZyIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIgogICAgfQogIF0KfQ==">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; color: #1e293b; overflow-x: hidden; }
+        .hidden { display: none !important; }
+        .tab-content { display: none; animation: slideUp 0.4s ease; }
+        .tab-content.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid #f1f5f9; }
+        .card-shadow { box-shadow: 0 4px 20px -5px rgba(0,0,0,0.05); }
+        .breath-inhale { transform: scale(1.3); background: #eef2ff; }
+    </style>
+</head>
+<body>
+
+    <div id="screen-login" class="min-h-screen flex items-center justify-center p-6 bg-slate-50">
+        <div class="w-full max-w-md bg-white p-10 rounded-[3rem] shadow-2xl text-center border border-white">
+            <div class="w-20 h-20 bg-indigo-600 rounded-[2.2rem] flex items-center justify-center text-white text-3xl mx-auto mb-6 shadow-xl shadow-indigo-100">
+                <i class="fas fa-crown"></i>
+            </div>
+            <h1 id="log-t" class="text-2xl font-black mb-2 tracking-tight">Bienvenido/a</h1>
+            <p id="log-st" class="text-slate-400 mb-8 font-medium">Gestiona tu vida con propósito</p>
+            <div class="space-y-4">
+                <input type="text" id="in-name" placeholder="Escribe tu nombre" class="w-full p-5 bg-slate-50 rounded-2xl outline-none font-bold text-slate-700">
+                <input type="password" id="in-pass" placeholder="Tu clave privada" class="w-full p-5 bg-slate-50 rounded-2xl outline-none font-bold text-slate-700">
+                <button onclick="login()" class="w-full py-5 bg-slate-900 text-white rounded-2xl font-black uppercase tracking-widest shadow-xl active:scale-95 transition">Acceder ahora</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-app" class="hidden min-h-screen">
+        <nav class="glass-nav sticky top-0 z-50 p-6 flex justify-between items-center">
+            <button id="back-btn" onclick="showTab('hub')" class="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center hidden">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div id="hub-header-text">
+                <h2 id="user-title" class="text-xl font-black tracking-tighter">Hola</h2>
+            </div>
+            <div class="text-right">
+                <p id="total-balance" class="font-black text-emerald-500 text-lg">$0</p>
+            </div>
+        </nav>
+
+        <main class="p-6 max-w-lg mx-auto pb-24">
+            
+            <div id="tab-hub" class="tab-content active space-y-4">
+                <button id="btn-install" class="hidden w-full p-6 bg-indigo-600 text-white rounded-[2.5rem] shadow-xl flex items-center justify-between">
+                    <div class="text-left"><p class="text-[10px] font-black uppercase opacity-60">PWA Disponible</p><p class="text-sm font-black">Instalar Aplicación</p></div>
+                    <i class="fas fa-mobile-screen-button text-2xl"></i>
+                </button>
+
+                <div class="bg-indigo-600 p-8 rounded-[2.5rem] text-white shadow-2xl relative overflow-hidden">
+                    <p class="text-[8px] font-black uppercase opacity-60 mb-2 tracking-widest">Sabiduría</p>
+                    <h3 id="quote-text" class="text-lg font-bold italic leading-tight"></h3>
+                    <p id="quote-author" class="text-[10px] font-black mt-4 uppercase tracking-widest bg-white/20 inline-block px-2 py-1 rounded-lg"></p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div onclick="showTab('finanzas')" class="bg-white p-6 rounded-[2rem] card-shadow flex flex-col items-center gap-2 border border-slate-50 active:scale-95 transition">
+                        <div class="w-12 h-12 bg-emerald-50 text-emerald-500 rounded-2xl flex items-center justify-center text-xl"><i class="fas fa-wallet"></i></div>
+                        <span class="font-black text-[9px] uppercase text-slate-400">Finanzas</span>
+                    </div>
+                    <div onclick="showTab('estudios')" class="bg-white p-6 rounded-[2rem] card-shadow flex flex-col items-center gap-2 border border-slate-50 active:scale-95 transition">
+                        <div class="w-12 h-12 bg-blue-50 text-blue-500 rounded-2xl flex items-center justify-center text-xl"><i class="fas fa-graduation-cap"></i></div>
+                        <span class="font-black text-[9px] uppercase text-slate-400">Estudios</span>
+                    </div>
+                    <div onclick="showTab('antistress')" class="bg-white p-6 rounded-[2rem] card-shadow flex flex-col items-center gap-2 border border-slate-50 active:scale-95 transition">
+                        <div class="w-12 h-12 bg-orange-50 text-orange-500 rounded-2xl flex items-center justify-center text-xl"><i class="fas fa-wind"></i></div>
+                        <span class="font-black text-[9px] uppercase text-slate-400">Calma</span>
+                    </div>
+                    <div onclick="showTab('lecturas')" class="bg-white p-6 rounded-[2rem] card-shadow flex flex-col items-center gap-2 border border-slate-50 active:scale-95 transition">
+                        <div class="w-12 h-12 bg-purple-50 text-purple-500 rounded-2xl flex items-center justify-center text-xl"><i class="fas fa-book-open"></i></div>
+                        <span class="font-black text-[9px] uppercase text-slate-400">Lecturas</span>
+                    </div>
+                </div>
+                
+                <div onclick="showTab('notas')" class="bg-white p-6 rounded-[2.5rem] card-shadow flex items-center justify-center gap-4 border border-slate-50 active:scale-95 transition">
+                    <div class="w-10 h-10 bg-pink-50 text-pink-500 rounded-xl flex items-center justify-center text-lg"><i class="fas fa-pen-nib"></i></div>
+                    <span class="font-black text-[9px] uppercase text-slate-400 tracking-widest">Bloc de Notas Personal</span>
+                </div>
+            </div>
+
+            <div id="tab-finanzas" class="tab-content space-y-6">
+                <div class="bg-white p-8 rounded-[2.5rem] card-shadow border border-slate-50">
+                    <h3 class="font-black mb-4 uppercase text-xs text-slate-400 tracking-widest">Saldo Inicial Mensual</h3>
+                    <input type="number" id="in-income" onchange="saveData()" class="w-full p-4 bg-slate-50 rounded-2xl font-black text-indigo-600 text-xl outline-none" placeholder="0">
+                </div>
+                <div class="bg-white p-8 rounded-[2.5rem] card-shadow border border-slate-50">
+                    <h3 class="font-black mb-4 uppercase text-xs text-slate-400 tracking-widest">Nuevo Gasto</h3>
+                    <input type="text" id="ex-name" placeholder="Concepto" class="w-full p-4 bg-slate-50 rounded-2xl font-bold mb-2 outline-none">
+                    <div class="flex gap-2 mb-3">
+                        <input type="number" id="ex-amount" placeholder="Monto $" class="w-1/2 p-4 bg-slate-50 rounded-2xl font-bold outline-none">
+                        <select id="ex-cat" class="w-1/2 p-4 bg-slate-50 rounded-2xl font-bold outline-none text-xs">
+                            <option value="Fijo">Gasto Fijo</option>
+                            <option value="Ocio">Ocio</option>
+                            <option value="Inesperado">Inesperado</option>
+                        </select>
+                    </div>
+                    <button onclick="addExpense()" class="w-full py-4 bg-slate-900 text-white rounded-2xl font-black text-xs uppercase tracking-widest">Registrar</button>
+                </div>
+                <div class="bg-white p-8 rounded-[2.5rem] card-shadow border border-slate-50">
+                    <div class="flex justify-between items-center mb-4"><h3 class="font-black uppercase text-xs text-slate-400">Metas de Ahorro</h3><button onclick="addGoal()" class="text-[10px] font-black text-indigo-500 uppercase">+ Crear</button></div>
+                    <div id="goals-list" class="space-y-4"></div>
+                </div>
+                <div id="expense-list" class="space-y-3"></div>
+            </div>
+
+            <div id="tab-estudios" class="tab-content space-y-6">
+                <div class="bg-slate-900 p-8 rounded-[2.5rem] text-white shadow-xl">
+                    <h3 class="font-black mb-4 uppercase text-xs opacity-50 tracking-widest">Nueva Tarea o Examen</h3>
+                    <input type="text" id="st-title" placeholder="¿Qué tienes pendiente?" class="w-full p-4 bg-white/10 rounded-2xl font-bold outline-none mb-2 border border-white/10">
+                    <input type="date" id="st-date" class="w-full p-4 bg-white/10 rounded-2xl font-bold outline-none invert">
+                    <button onclick="addStudy()" class="w-full mt-3 py-4 bg-indigo-600 rounded-2xl font-black text-xs uppercase">Añadir al calendario</button>
+                </div>
+                <div id="study-list" class="space-y-3"></div>
+            </div>
+
+            <div id="tab-antistress" class="tab-content space-y-6">
+                <div class="bg-white p-10 rounded-[2.5rem] text-center card-shadow border border-slate-50">
+                    <h3 class="font-black mb-2 uppercase text-xs text-indigo-500 tracking-widest">Botón de Respiro</h3>
+                    <div class="w-32 h-32 bg-indigo-50 rounded-full flex items-center justify-center mx-auto my-8 border-4 border-white shadow-inner transition-all duration-[4000ms]" id="breath-circle" onclick="startBreath()">
+                        <span id="breath-txt" class="font-black text-xs text-indigo-600 uppercase tracking-widest">Pulsar</span>
+                    </div>
+                    <p class="text-[10px] font-bold text-slate-400 italic">4 segundos para inhalar, 4 para exhalar</p>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="font-black uppercase text-xs text-slate-400 px-2 tracking-widest">Guía para reducir el estrés</h3>
+                    
+                    <div class="bg-white p-6 rounded-3xl border border-slate-50 card-shadow flex gap-4">
+                        <div class="text-orange-400 text-xl"><i class="fas fa-list-check"></i></div>
+                        <div>
+                            <h4 class="font-black text-xs uppercase">Prioriza tus batallas</h4>
+                            <p class="text-xs text-slate-500 mt-1">Si una tarea te agobia, divídela en 3 pasos diminutos. Haz solo el primero hoy.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-3xl border border-slate-50 card-shadow flex gap-4">
+                        <div class="text-blue-400 text-xl"><i class="fas fa-mobile-slash"></i></div>
+                        <div>
+                            <h4 class="font-black text-xs uppercase">Desconexión Digital</h4>
+                            <p class="text-xs text-slate-500 mt-1">Regálate 30 minutos sin pantallas antes de dormir. Tu cerebro necesita silencio.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-3xl border border-slate-50 card-shadow flex gap-4">
+                        <div class="text-emerald-400 text-xl"><i class="fas fa-leaf"></i></div>
+                        <div>
+                            <h4 class="font-black text-xs uppercase">Regla de los 5 minutos</h4>
+                            <p class="text-xs text-slate-500 mt-1">Si algo te preocupa, camina 5 minutos. El movimiento físico reduce el cortisol.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-3xl border border-slate-50 card-shadow flex gap-4">
+                        <div class="text-purple-400 text-xl"><i class="fas fa-brain"></i></div>
+                        <div>
+                            <h4 class="font-black text-xs uppercase">Aceptación Estoica</h4>
+                            <p class="text-xs text-slate-500 mt-1">Distingue lo que puedes controlar de lo que no. Suelta lo que no depende de ti.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-lecturas" class="tab-content space-y-4">
+                <h3 class="font-black uppercase text-xs text-slate-400 px-2 tracking-widest">Lecturas cada 48h</h3>
+                <div id="articles-rotative" class="space-y-3"></div>
+            </div>
+
+            <div id="tab-notas" class="tab-content">
+                <textarea id="note-pad" oninput="saveData()" class="w-full h-[70vh] p-10 bg-white rounded-[3rem] card-shadow outline-none font-bold text-slate-700 resize-none text-lg border border-slate-50" placeholder="Escribe tus pensamientos..."></textarea>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // CONTENIDO
+        const phrases = [
+            { t: "La felicidad de tu vida depende de la calidad de tus pensamientos.", a: "Marco Aurelio" },
+            { t: "No es que tengamos poco tiempo, sino que perdemos mucho.", a: "Séneca" },
+            { t: "La educación consiste en ayudar al niño a desarrollar sus aptitudes.", a: "Maria Montessori" },
+            { t: "La educación no cambia el mundo, cambia a las personas que van a cambiarlo.", a: "Paulo Freire" },
+            { t: "He decidido ser feliz porque es bueno para la salud.", a: "Voltaire" },
+            { t: "Si quieres paz, prepárate para entender tu mente.", a: "Séneca" }
+        ];
+
+        const allArticles = [
+            { t: "Neuroeducación: Cómo aprende el cerebro", url: "https://psicologiaymente.com" },
+            { t: "Séneca y el arte de vivir sin prisas", url: "https://filco.es" },
+            { t: "El método Montessori en la vida diaria", url: "https://montessorivivo.com" },
+            { t: "Resiliencia Estoica ante la crisis", url: "https://filco.es" },
+            { t: "Disciplina Positiva para padres y maestros", url: "https://healthychildren.org" },
+            { t: "El impacto del juego en el desarrollo infantil", url: "https://psicologiaymente.com" }
+        ];
+
+        // LOGICA GLOBAL
+        let data = JSON.parse(localStorage.getItem('app_data')) || { income: 0, expenses: [], goals: [], studies: [], notes: "" };
+        let user = JSON.parse(localStorage.getItem('app_user'));
+        let deferredPrompt;
+
+        window.onload = () => {
+            if(user) {
+                document.getElementById('screen-login').classList.add('hidden');
+                document.getElementById('screen-app').classList.remove('hidden');
+                document.getElementById('user-title').innerText = "Hola, " + user.name;
+                initApp();
+            }
+        };
+
+        function login() {
+            const n = document.getElementById('in-name').value;
+            const p = document.getElementById('in-pass').value;
+            if(!n || !p) return alert("Rellena los campos");
+            user = { name: n, pass: p };
+            localStorage.setItem('app_user', JSON.stringify(user));
+            location.reload();
+        }
+
+        function initApp() {
+            document.getElementById('in-income').value = data.income;
+            document.getElementById('note-pad').value = data.notes;
+            const dayIdx = new Date().getDate() % phrases.length;
+            document.getElementById('quote-text').innerText = `"${phrases[dayIdx].t}"`;
+            document.getElementById('quote-author').innerText = `— ${phrases[dayIdx].a}`;
+            updateUI();
+            renderArticles();
+        }
+
+        function showTab(id) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + id).classList.add('active');
+            document.getElementById('back-btn').classList.toggle('hidden', id === 'hub');
+        }
+
+        // FINANZAS
+        function addExpense() {
+            const n = document.getElementById('ex-name').value;
+            const a = document.getElementById('ex-amount').value;
+            const c = document.getElementById('ex-cat').value;
+            if(!n || !a) return;
+            data.expenses.unshift({ id: Date.now(), name: n, amount: Number(a), cat: c });
+            document.getElementById('ex-name').value = ""; document.getElementById('ex-amount').value = "";
+            saveData(); updateUI();
+        }
+
+        function addGoal() {
+            const n = prompt("Nombre de la meta:");
+            const t = prompt("Monto objetivo $:");
+            if(n && t) { data.goals.push({ id: Date.now(), name: n, target: Number(t), current: 0 }); saveData(); updateUI(); }
+        }
+
+        function addMoneyGoal(id) {
+            const v = prompt("¿Cuánto dinero sumas?");
+            if(v) { data.goals.find(x => x.id === id).current += Number(v); saveData(); updateUI(); }
+        }
+
+        // ESTUDIOS
+        function addStudy() {
+            const t = document.getElementById('st-title').value;
+            const d = document.getElementById('st-date').value;
+            if(!t || !d) return;
+            data.studies.unshift({ id: Date.now(), title: t, date: d });
+            document.getElementById('st-title').value = ""; document.getElementById('st-date').value = "";
+            saveData(); updateUI();
+        }
+
+        // UI RENDER
+        function updateUI() {
+            const totalExp = data.expenses.reduce((sum, e) => sum + e.amount, 0);
+            document.getElementById('total-balance').innerText = "$" + (data.income - totalExp).toLocaleString();
+
+            document.getElementById('expense-list').innerHTML = data.expenses.map(e => `
+                <div class="flex justify-between items-center p-5 bg-white rounded-3xl card-shadow border border-slate-50">
+                    <div><p class="font-bold text-sm">${e.name}</p><p class="text-[9px] font-black uppercase text-indigo-400">${e.cat}</p></div>
+                    <div class="flex items-center gap-4"><span class="font-black text-red-500 text-sm">-$${e.amount}</span>
+                    <button onclick="deleteItem('expenses', ${e.id})" class="text-slate-200"><i class="fas fa-trash-alt"></i></button></div>
+                </div>`).join('');
+
+            document.getElementById('goals-list').innerHTML = data.goals.map(g => `
+                <div class="space-y-1">
+                    <div class="flex justify-between text-[9px] font-black uppercase"><span>${g.name}</span><span>$${g.current}/$${g.target}</span></div>
+                    <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden"><div class="bg-indigo-500 h-full transition-all" style="width: ${(g.current/g.target)*100}%"></div></div>
+                    <div class="flex gap-2 mt-1">
+                        <button onclick="addMoneyGoal(${g.id})" class="text-[8px] font-black text-indigo-500 uppercase">Ahorrar</button>
+                        <button onclick="deleteItem('goals', ${g.id})" class="text-[8px] font-black text-slate-200 uppercase">Borrar</button>
+                    </div>
+                </div>`).join('');
+
+            document.getElementById('study-list').innerHTML = data.studies.map(s => `
+                <div class="p-6 bg-white rounded-3xl card-shadow flex justify-between items-center border border-slate-50">
+                    <div><p class="font-bold text-sm">${s.title}</p><p class="text-[9px] font-black text-indigo-500 uppercase mt-1">${s.date}</p></div>
+                    <button onclick="deleteItem('studies', ${s.id})" class="text-indigo-200"><i class="fas fa-check-circle text-xl"></i></button>
+                </div>`).join('');
+        }
+
+        function deleteItem(type, id) { data[type] = data[type].filter(x => x.id !== id); saveData(); updateUI(); }
+        
+        function saveData() { 
+            data.income = Number(document.getElementById('in-income').value); 
+            data.notes = document.getElementById('note-pad').value;
+            localStorage.setItem('app_data', JSON.stringify(data)); 
+        }
+
+        function renderArticles() {
+            const period = Math.floor(Date.now() / (1000 * 60 * 60 * 48));
+            const idxs = [period % allArticles.length, (period+1) % allArticles.length];
+            document.getElementById('articles-rotative').innerHTML = idxs.map(i => `
+                <a href="${allArticles[i].url}" target="_blank" class="block p-6 bg-white rounded-[2rem] card-shadow border border-slate-50 active:bg-slate-50 transition">
+                    <p class="text-[9px] font-black text-indigo-500 mb-1 uppercase">Lectura Recomendada</p>
+                    <h4 class="font-bold text-slate-800 leading-tight">${allArticles[i].t}</h4>
+                </a>`).join('');
+        }
+
+        function startBreath() {
+            const c = document.getElementById('breath-circle');
+            const t = document.getElementById('breath-txt');
+            t.innerText = "INHALA"; c.classList.add('breath-inhale');
+            setTimeout(() => { t.innerText = "EXHALA"; c.classList.remove('breath-inhale'); }, 4000);
+        }
+
+        // INSTALACIÓN
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault(); deferredPrompt = e;
+            document.getElementById('btn-install').classList.remove('hidden');
+        });
+
+        document.getElementById('btn-install').addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') document.getElementById('btn-install').classList.add('hidden');
+                deferredPrompt = null;
+            }
+        });
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGV2ID0+IGV2LnJlc3BvbmRXaXRoKGZldGNoKGV2LnJlcXVlc3QpKSk7');
+        }
+    </script>
+</body>
+</html>
